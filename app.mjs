@@ -162,7 +162,7 @@ connect.onclick = async () => {
 }
 const keys = {ArrowUp:'up',ArrowDown:'down',ArrowRight:'right',ArrowLeft:'left',Enter:'ok',Escape:'back',m:'mute'}
 document.addEventListener('keydown',event=>{
-  if (event.target.matches('input,select,form button')) return
+  if (event.target.matches('input,select,form button,a[href]')) return
   if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return
   if (event.key==='Enter' && event.target.matches('button:focus-visible')) return
   const role = keys[event.key] ?? (/^\d$/.test(event.key) ? event.key : null)

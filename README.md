@@ -1,10 +1,8 @@
 # Relay
 
-A local browser remote for Flipper Zero IR files. No packages, build step or cloud service. From this directory run
+[**Open Relay on GitHub Pages**](https://directionless.github.io/remote-control/) in desktop Chrome or Edge.
 
-    python3 -m http.server 8917 --bind 127.0.0.1
-
-Open http://127.0.0.1:8917 in desktop Chrome or Edge on macOS. Keep the server running. Opening index.html directly can block module loading.
+Relay turns Flipper Zero IR files into an interactive remote. Preview commands in your browser or connect a Flipper Zero over USB to send them. No installation required.
 
 ## Use
 
@@ -21,7 +19,15 @@ If the picker is empty, check the cable and USB mode. The picker filters for the
 
 Relay saves the last five successfully opened remotes as file names and contents in browser local storage. Reloading restores the latest snapshot. Open a URL again to fetch updates. Clear history removes saved snapshots and leaves the active remote on screen until reload. Storage is separate between localhost and Pages. Avoid loading sensitive files on shared browsers.
 
-## GitHub Pages
+## Run locally with Python (optional)
+
+From the repository directory, run
+
+    python3 -m http.server 8917 --bind 127.0.0.1
+
+Open http://127.0.0.1:8917 in desktop Chrome or Edge on macOS. Keep the server running. Opening index.html directly can block module loading.
+
+## Deploy to GitHub Pages
 
 In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source. Push this project to main or manually run **Test and publish Relay** on main from the Actions tab. The deployment job reports the site URL. All asset paths are relative so a project subdirectory works.
 
