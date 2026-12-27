@@ -10,7 +10,7 @@ I needed an IR remote for my television, and while I can find the IR code files,
 > Caveat emptor: check it yourself before you rely on it.
 
 
-[**Open Relay on GitHub Pages**](https://directionless.github.io/remote-control/) in desktop Chrome or Edge.
+[**Open Relay on GitHub Pages**](https://directionless.org/remote-control/) in desktop Chrome or Edge.
 
 Relay turns Flipper Zero IR files into an interactive remote. Preview commands in your browser or connect a Flipper Zero over USB to send them. No installation required.
 
