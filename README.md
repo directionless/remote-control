@@ -1,4 +1,14 @@
-# Relay
+# Remote Control
+
+I needed an IR remote for my television, and while I can find the IR code files, I could not find any simple interfaces to use it. It was a very cumbersome experience. This is an LLM coded javascript site, designed to create a skeuomorphic remote control for any IR file, use Web Serial to connect to a Flipper Zero, and act like a remote. Enjoy!
+
+----
+
+> [!NOTE]
+> This project, code and documentation alike, was generated with an LLM.
+> It has been tested only as far as the LLM says.
+> Caveat emptor: check it yourself before you rely on it.
+
 
 [**Open Relay on GitHub Pages**](https://directionless.github.io/remote-control/) in desktop Chrome or Edge.
 
@@ -13,7 +23,7 @@ Relay turns Flipper Zero IR files into an interactive remote. Preview commands i
 
 Arrow keys navigate, Return selects, Escape goes back, M mutes and digits select channels where available. Return activates a keyboard-focused button. Commands do not repeat on hold. Wait for the current command to finish before sending another.
 
-If the picker is empty, check the cable and USB mode. The picker filters for the standard Flipper USB serial IDs (0483/5740). Firmware with a different prompt or USB identity may need changes. Long raw signals can exceed firmware limits. Raw duty cycles are rounded to integer percentages.
+If the picker is empty, check the cable and USB mode. The picker filters for the standard Flipper USB serial IDs (0483/5740). Firmware with a different prompt or USB identity may need changes. Files over 1 MB are refused. Relay will not run inside another site's frame. Long raw signals can exceed firmware limits. Raw duty cycles are rounded to integer percentages.
 
 ## Recent remotes
 

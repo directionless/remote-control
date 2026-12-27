@@ -55,7 +55,15 @@ test('USB handshake, split prompts and command rejection',async()=>{
   assert.ok(!port.readable.locked && !port.writable.locked)
 })
 
-import {resolveSource,remember} from './sources.mjs'
+import {resolveSource,remember,readLimited,checkFileSize} from './sources.mjs'
+const chunked = parts => new ReadableStream({start(c){for (const p of parts) c.enqueue(new TextEncoder().encode(p)); c.close()}})
+test('downloads stop at the size limit',async()=>{
+  assert.equal(await readLimited(new Response(chunked(['ab','cd'])),4),'abcd')
+  await assert.rejects(readLimited(new Response(chunked(['ab','cd','e'])),4),/too large/)
+  await assert.rejects(readLimited(new Response('x',{headers:{'content-length':'5'}}),4),/too large/)
+  checkFileSize({size:4},4)
+  assert.throws(()=>checkFileSize({size:5},4),/too large/)
+})
 test('GitHub blob links and direct URLs',()=>{
   assert.deepEqual(resolveSource('https://github.com/a/b/blob/main/TVs/A%20B.ir?raw=true#L1'),
     {name:'A B.ir',url:'https://raw.githubusercontent.com/a/b/main/TVs/A%20B.ir'})

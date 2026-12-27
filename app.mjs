@@ -1,7 +1,14 @@
-import {resolveSource,remember} from './sources.mjs'
+import {resolveSource,remember,readLimited,checkFileSize} from './sources.mjs'
 import {parseIR, layout} from './remote.mjs'
 import {Flipper, commandFor} from './flipper.mjs'
 const $ = id => document.getElementById(id)
+// GitHub Pages can't send frame-ancestors, so refuse to run inside another
+// site's frame, where clicks could be hijacked to send IR commands.
+if (window.top !== window.self) {
+  const link = Object.assign(document.createElement('a'),{href:location.href,target:'_blank',rel:'noopener noreferrer',textContent:'Open Relay in its own tab.'})
+  document.querySelector('main').replaceChildren(link)
+  throw Error('Relay will not run in a frame.')
+}
 const labels = {
   power:'⏻', up:'▲',down:'▼',left:'◀',right:'▶',ok:'OK',
   upleft:'↖',upright:'↗',downleft:'↙',downright:'↘',
@@ -103,7 +110,7 @@ async function download({name,url}) {
     throw Error('Check the link and connection. If the host blocks browser access, download the file and open it locally.')
   }
   if (!response.ok) throw Error('HTTP '+response.status+' — check the file link.')
-  return {name,text:await response.text()}
+  return {name,text:await readLimited(response)}
 }
 
 $('link').onclick = ()=>{
@@ -128,7 +135,10 @@ $('clear').onclick = ()=>{
 $('open').onclick = ()=>$('file').click()
 $('file').onchange = event=>{
   const file = event.target.files[0]
-  if (file) openRemote(async()=>({name:file.name,text:await file.text()}))
+  if (file) openRemote(async()=>{
+    checkFileSize(file)
+    return {name:file.name,text:await file.text()}
+  })
   event.target.value = ''
 }
 const connect = $('connect')
