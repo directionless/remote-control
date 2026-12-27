@@ -17,6 +17,7 @@ section {background:#deded2;padding:18px;border-radius:12px;font:14px monospace}
 strong {color:#275247;text-transform:uppercase;letter-spacing:2px}
 output,code {display:block;margin-top:10px}
 code {max-height:80px;overflow:auto}
+article:empty {display:none}
 article {align-self:flex-start;width:308px;border-radius:50px;padding:30px 25px 40px;background:linear-gradient(90deg,#191a1b,#393c40 6%,#333639 50%,#2a2c2e 94%,#141516);box-shadow:inset 0 3px 3px #ffffff55,0 7px #151618,0 20px 32px #241d123d}
 article div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 9px}
 article div+div {margin-top:17px}

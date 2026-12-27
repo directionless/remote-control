@@ -174,4 +174,4 @@ document.addEventListener('keydown',event=>{
   }
 })
 renderHistory()
-await openRemote(()=>entries[0] ?? download({name:'Vizio_XRT136.ir',url:'./Vizio_XRT136.ir'}),false)
+if (entries.length) await openRemote(()=>entries[0],false)

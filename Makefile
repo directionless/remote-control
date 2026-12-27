@@ -1,6 +1,6 @@
 .PHONY: check lint workflows test hooks site
 
-SITE_FILES := index.html style.css app.mjs remote.mjs sources.mjs flipper.mjs Vizio_XRT136.ir LICENSE
+SITE_FILES := index.html style.css app.mjs remote.mjs sources.mjs flipper.mjs LICENSE
 
 check: lint workflows test $(SITE_FILES)
 

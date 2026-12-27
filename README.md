@@ -4,11 +4,11 @@ A local browser remote for Flipper Zero IR files. No packages, build step or clo
 
     python3 -m http.server 8917 --bind 127.0.0.1
 
-Open http://127.0.0.1:8917 in desktop Chrome or Edge on macOS. Keep the server running. Opening index.html directly can block module and sample loading.
+Open http://127.0.0.1:8917 in desktop Chrome or Edge on macOS. Keep the server running. Opening index.html directly can block module loading.
 
 ## Use
 
-1. Try the included Vizio remote, open a local .ir file, or choose **Open URL**. Use **Browse Flipper-IRDB** to find an individual file and paste its GitHub page address. Direct HTTPS links also work when the host allows cross-origin requests.
+1. Open a local .ir file, or choose **Open URL**. Use **Browse Flipper-IRDB** to find an individual file and paste its GitHub page address. Direct HTTPS links also work when the host allows cross-origin requests.
 2. In preview, click any key to inspect the Flipper command. Hover to see the original name.
 3. Close qFlipper and any serial terminal. Connect the Flipper with a USB data cable, leave it idle at the home screen and select **Connect Flipper Zero**. Choose the Flipper USB serial port.
 4. Point its IR window at the receiver. In live mode each click sends one command. Start with Info. A returned CLI prompt cannot confirm reception by the TV. Disconnect to return to preview.
@@ -19,13 +19,13 @@ If the picker is empty, check the cable and USB mode. The picker filters for the
 
 ## Recent remotes
 
-Relay saves the last five successfully opened remotes as file names and contents in browser local storage. Reloading restores the latest snapshot. Open a URL again to fetch updates. Clear history removes saved snapshots and leaves the active remote on screen until reload. The Vizio example appears when there is no history. Storage is separate between localhost and Pages. Avoid loading sensitive files on shared browsers.
+Relay saves the last five successfully opened remotes as file names and contents in browser local storage. Reloading restores the latest snapshot. Open a URL again to fetch updates. Clear history removes saved snapshots and leaves the active remote on screen until reload. Storage is separate between localhost and Pages. Avoid loading sensitive files on shared browsers.
 
 ## GitHub Pages
 
 In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source. Push this project to main or manually run **Test and publish Relay** on main from the Actions tab. The deployment job reports the site URL. All asset paths are relative so a project subdirectory works.
 
-Pull requests run tests and stage the static files without deploying. A successful main push or manual main run uploads only the listed web assets and example, then deploys through the github-pages environment. Update the SITE_FILES list in the Makefile when adding runtime files.
+Pull requests run tests and stage the static files without deploying. A successful main push or manual main run uploads only the listed web assets and license, then deploys through the github-pages environment. Update the SITE_FILES list in the Makefile when adding runtime files.
 
 ## Development
 
@@ -37,4 +37,4 @@ On macOS, install development tools with `brew install node actionlint zizmor`. 
 
 ## License
 
-Relay is available under the [MIT License](LICENSE). The bundled [Vizio XRT136 file](https://github.com/Lucaslhm/Flipper-IRDB/blob/main/TVs/Vizio/Vizio_XRT136.ir) comes from [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) (CC0). Compatibility with individual TVs and physical USB transmission remain unverified.
+Relay is available under the [MIT License](LICENSE). Compatibility with individual TVs and physical USB transmission remain unverified.

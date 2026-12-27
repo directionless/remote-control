@@ -1,17 +1,22 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
 import {parseIR,layout} from './remote.mjs'
 import {Flipper,commandFor} from './flipper.mjs'
 
-const sample = parseIR(readFileSync(new URL('./Vizio_XRT136.ir',import.meta.url),'utf8'))
-test('Vizio coverage and channel roles',()=>{
+const names = ['Power','Ch_prev','Prev_ch','Vol_up','Lamp']
+const sample = parseIR(names.map((name,i)=>`name: ${name}
+type: parsed
+protocol: NEC
+address: 12 00 00 00
+command: 0${i} 00 00 00`).join('\n#\n'))
+test('preserve all buttons and distinguish channel roles',()=>{
+  assert.deepEqual(sample.map(s=>s.name),names)
   const items = layout(sample).flatMap(g=>g.items)
-  assert.equal(items.length,38)
+  assert.equal(items.length,names.length)
   assert.deepEqual(new Set(items.map(i=>i.signal)),new Set(sample))
   assert.equal(items.find(i=>i.role==='chdown').signal.name,'Ch_prev')
   assert.equal(items.find(i=>i.role==='recall').signal.name,'Prev_ch')
-  assert.equal(commandFor(sample[0]),'ir tx NEC 04 08')
+  assert.equal(commandFor(sample[0]),'ir tx NEC 12 00')
 })
 test('eight directions, aliases, duplicates and unknowns',()=>{
   const signals = 'Up Down Left Right Up_Left Up_Right Down_Left Down_Right Select Enter Lamp'.split(' ').map(name=>({name}))
@@ -46,7 +51,7 @@ test('USB handshake, split prompts and command rejection',async()=>{
   await device.send(sample[0])
   await assert.rejects(device.send(sample[1]),/rejected/)
   await device.close()
-  assert.deepEqual(writes.slice(0,2),['\r','ir tx NEC 04 08\r'])
+  assert.deepEqual(writes.slice(0,2),['\r','ir tx NEC 12 00\r'])
   assert.ok(!port.readable.locked && !port.writable.locked)
 })
 
