@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · IR remote</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<aside>
+  <header><span>◉</span> RELAY</header>
+  <h1 id="model">IR remote</h1>
+  <p id="count"></p>
+  <div class="actions"><button id="open">Open .ir file</button><button id="link" aria-expanded="false" aria-controls="urlForm">Open URL</button></div>
+  <input hidden id="file" type="file" accept=".ir">
+  <form id="urlForm" hidden>
+    <label for="url">GitHub file link or direct HTTPS URL</label>
+    <div class="actions"><input id="url" type="url" required placeholder="https://github.com/…" autocomplete="off"><button>Load</button></div>
+  </form>
+  <a href="https://github.com/Lucaslhm/Flipper-IRDB" target="_blank" rel="noopener noreferrer">Browse Flipper-IRDB ↗</a>
+  <div id="history" hidden>
+    <select id="recent" aria-label="Recent remotes"></select>
+    <button id="clear">Clear history</button>
+  </div>
+  <small id="notice" role="status"></small>
+  <hr>
+  <button id="connect">Connect Flipper Zero</button>
+  <p id="hint">Use a USB data cable and close qFlipper first. Point the Flipper at your device.</p>
+  <section aria-live="polite">
+    <strong id="mode">Preview</strong>
+    <output id="status">Press a button to inspect its signal.</output>
+    <code id="command"></code>
+  </section>
+  <p>Use arrow keys, Return and digits. Esc goes back. Press M to mute.</p>
+</aside>
+<article aria-label="Remote control" id="remote"></article>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>
